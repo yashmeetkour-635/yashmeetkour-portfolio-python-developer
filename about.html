@@ -16,9 +16,6 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
         rel="stylesheet" />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
-        rel="stylesheet" />
     <script src="https://unpkg.com/lucide@latest"></script>
     <!-- Animation Libraries -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
@@ -145,45 +142,150 @@
         .timeline-line {
             background: linear-gradient(to bottom, transparent, #0058be 15%, #0058be 85%, transparent);
         }
+
+        /* Mobile Menu */
+        #mobile-menu {
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+        }
+
+        #mobile-menu.open {
+            max-height: 500px;
+            opacity: 1;
+        }
+
+        /* Hamburger animation */
+        #hamburger-btn .bar {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-origin: center;
+        }
+
+        #hamburger-btn.active .bar-1 {
+            transform: translateY(8px) rotate(45deg);
+        }
+
+        #hamburger-btn.active .bar-2 {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+
+        #hamburger-btn.active .bar-3 {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+
+        /* Responsive font scaling */
+        @media (max-width: 640px) {
+            .text-headline-xl {
+                font-size: 32px !important;
+                line-height: 1.2 !important;
+            }
+            .text-headline-lg {
+                font-size: 26px !important;
+            }
+            .text-headline-md {
+                font-size: 20px !important;
+            }
+            .text-body-lg {
+                font-size: 16px !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .px-margin-desktop {
+                padding-left: 20px !important;
+                padding-right: 20px !important;
+            }
+            .mb-section-gap {
+                margin-bottom: 64px !important;
+            }
+            .py-section-gap {
+                padding-top: 64px !important;
+                padding-bottom: 64px !important;
+            }
+        }
+
+        /* Match index page navbar */
+nav .font-headline-md {
+    font-size: clamp(14px, 3.5vw, 24px) !important;
+    white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+    nav .font-headline-md {
+        font-size: 13px !important;
+    }
+}
     </style>
 </head>
 
 <body class="bg-background text-on-background font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed">
+
     <!-- TopNavBar -->
-    <nav
-        class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-desktop py-4 max-w-container-max mx-auto bg-white/70 backdrop-blur-md dark:bg-on-surface/70 border-b border-white/50 dark:border-on-surface-variant/20 shadow-sm dark:shadow-none">
-        <div class="font-headline-md text-headline-md font-bold text-on-surface dark:text-inverse-on-surface">
-            Matharu Yashmeet Kour
+    <nav class="fixed top-0 w-full z-50 bg-white/70 backdrop-blur-md border-b border-white/50 shadow-sm">
+        <div class="max-w-[1280px] mx-auto px-5 md:px-16">
+            <!-- Main nav row -->
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+    <div class="font-headline-md text-headline-md font-bold text-on-surface md:mr-2">
+    Matharu Yashmeet Kour
+</div>
+
+                <!-- Desktop Links -->
+                <div class="hidden lg:flex items-center gap-6">
+                    <a class="font-body-md text-body-md text-on-surface-variant hover:scale-105 hover:text-primary transition-all duration-300" href="index.html">Home</a>
+                    <a class="font-body-md text-body-md text-primary font-bold relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-0.5 after:bg-primary" href="about.html">About</a>
+                    <a class="font-body-md text-body-md text-on-surface-variant hover:scale-105 hover:text-primary transition-all duration-300" href="skills.html">Skills</a>
+                    <a class="font-body-md text-body-md text-on-surface-variant hover:scale-105 hover:text-primary transition-all duration-300" href="projects.html">Projects</a>
+                    <a class="font-body-md text-body-md text-on-surface-variant hover:scale-105 hover:text-primary transition-all duration-300" href="experience.html">Experience</a>
+                    <a class="font-body-md text-body-md text-on-surface-variant hover:scale-105 hover:text-primary transition-all duration-300" href="resume.html">Resume</a>
+                    <a class="font-body-md text-body-md text-on-surface-variant hover:scale-105 hover:text-primary transition-all duration-300" href="contact.html">Contact</a>
+                </div>
+
+                <!-- Desktop CTA + Mobile Hamburger -->
+                <div class="flex items-center gap-3">
+    <button class="bg-primary text-on-primary px-6 mx-1 py-2 rounded-full font-accent-label text-accent-label hover:scale-105 active:scale-95 transition-all duration-300">
+        <a href="contact.html">Hire Me</a>
+    </button>
+
+                    <!-- Hamburger Button -->
+                    <button id="hamburger-btn" class="lg:hidden flex flex-col justify-center items-center w-10 h-10 gap-0 rounded-lg hover:bg-surface-container transition-colors duration-200" aria-label="Toggle menu" aria-expanded="false">
+                        <span class="bar bar-1 block w-6 h-0.5 bg-on-surface rounded-full mb-[6px]"></span>
+                        <span class="bar bar-2 block w-6 h-0.5 bg-on-surface rounded-full mb-[6px]"></span>
+                        <span class="bar bar-3 block w-6 h-0.5 bg-on-surface rounded-full"></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu Dropdown -->
+            <div id="mobile-menu" role="navigation" aria-label="Mobile navigation">
+                <div class="flex flex-col py-4 gap-1 border-t border-outline-variant/30">
+                    <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary hover:bg-surface-container px-3 py-3 rounded-lg transition-all duration-200" href="index.html">Home</a>
+                    <a class="font-body-md text-body-md text-primary font-semibold bg-secondary-container/50 px-3 py-3 rounded-lg" href="about.html">About</a>
+                    <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary hover:bg-surface-container px-3 py-3 rounded-lg transition-all duration-200" href="skills.html">Skills</a>
+                    <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary hover:bg-surface-container px-3 py-3 rounded-lg transition-all duration-200" href="projects.html">Projects</a>
+                    <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary hover:bg-surface-container px-3 py-3 rounded-lg transition-all duration-200" href="experience.html">Experience</a>
+                    <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary hover:bg-surface-container px-3 py-3 rounded-lg transition-all duration-200" href="resume.html">Resume</a>
+                    <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary hover:bg-surface-container px-3 py-3 rounded-lg transition-all duration-200" href="contact.html">Contact</a>
+                    <div class="pt-2 pb-1">
+                        <a href="contact.html" class="block text-center bg-primary text-on-primary px-6 py-2.5 rounded-full font-accent-label text-accent-label hover:opacity-90 active:scale-95 transition-all duration-300">
+                            Hire Me
+                        </a>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="hidden md:flex items-center gap-8">
-            <a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:scale-105 hover:text-primary transition-all duration-300"
-                href="index.html">Home</a>
-            <a class="font-body-md text-body-md text-primary dark:text-primary-fixed-dim font-bold relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-0.5 after:bg-primary"
-                href="about.html">About</a>
-            <a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:scale-105 hover:text-primary transition-all duration-300"
-                href="skills.html">Skills</a>
-            <a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:scale-105 hover:text-primary transition-all duration-300"
-                href="projects.html">Projects</a>
-            <a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:scale-105 hover:text-primary transition-all duration-300"
-                href="experience.html">Experience</a>
-                <a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:scale-105 hover:text-primary transition-all duration-300" href="resume.html">Resume</a>
-            <a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:scale-105 hover:text-primary transition-all duration-300"
-                href="contact.html">Contact</a>
-        </div>
-        <button
-            class="bg-primary text-on-primary px-6 py-2 rounded-full font-accent-label text-accent-label hover:scale-105 active:scale-95 transition-all duration-300">
-            <a href="contact.html">Hire Me</a>
-        </button>
     </nav>
-    <main class="dot-grid pt-32">
+
+    <main class="dot-grid pt-28 md:pt-32">
+
         <!-- Professional Introduction -->
-        <section class="max-w-container-max mx-auto px-margin-desktop mb-section-gap">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
+        <section class="max-w-[1280px] mx-auto px-5 md:px-16 mb-16 md:mb-[120px]">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-gutter items-center">
                 <div class="lg:col-span-7" id="intro-text">
-                    <span
-                        class="font-accent-label text-accent-label uppercase tracking-widest text-primary block mb-4">Professional
-                        Bio</span>
-                    <h1 class="font-headline-xl text-headline-xl text-on-surface mb-8 leading-tight">
+                    <span class="font-accent-label text-accent-label uppercase tracking-widest text-primary block mb-4">Professional Bio</span>
+                    <h1 class="font-headline-xl text-headline-xl text-on-surface mb-6 md:mb-8 leading-tight">
                         Building Scalable Web Applications with <span class="text-primary">Python &amp; Django</span>
                     </h1>
                     <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl leading-relaxed">
@@ -194,23 +296,23 @@
                         code.
                     </p>
                 </div>
-                <div class="lg:col-span-5 relative" id="intro-image">
-                    <div class="glass-card p-4 rounded-xl overflow-hidden aspect-square">
+                <div class="lg:col-span-5 relative mt-8 lg:mt-0" id="intro-image">
+                    <div class="glass-card p-4 rounded-xl overflow-hidden aspect-square max-w-sm mx-auto lg:max-w-none">
                         <img class="w-full h-full object-cover rounded-lg shadow-inner"
-                            data-alt="A professional workspace of a software engineer featuring high-end technical equipment in a bright, minimalist setting. A sleek laptop displays complex Python code against a background of soft daylight and indoor plants. The atmosphere is intellectual and clean, utilizing a palette of whites, grays, and subtle blue light from the screens, reflecting a modern engineering lifestyle."
-                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHuN8DfJIPyZ1If3VI9KxiRgsKOfvZl00i_vzLPtOgPbeVYg3lah14pNNboACe19lYYlVtjft6nAW-8xlerffoh4WNdYsDshjd2gSm_o8szsJukubCTQbez4oUomJgyfYQv-DPzWZUbBdRlgQ5rM7TibEmBogmP7ofMTaSN9aukvH5B5KGbVaTTYJjehJgLD-lyj1m6qz53L2HbmZBF5cG93JzUPbV8aSVYu2aXMbfOXHgH29ktgocGsS4gDe8eF66NFtLEF9Vow73" />
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHuN8DfJIPyZ1If3VI9KxiRgsKOfvZl00i_vzLPtOgPbeVYg3lah14pNNboACe19lYYlVtjft6nAW-8xlerffoh4WNdYsDshjd2gSm_o8szsJukubCTQbez4oUomJgyfYQv-DPzWZUbBdRlgQ5rM7TibEmBogmP7ofMTaSN9aukvH5B5KGbVaTTYJjehJgLD-lyj1m6qz53L2HbmZBF5cG93JzUPbV8aSVYu2aXMbfOXHgH29ktgocGsS4gDe8eF66NFtLEF9Vow73"
+                            alt="A professional workspace of a software engineer" />
                     </div>
                 </div>
             </div>
         </section>
+
         <!-- Core Strengths (Bento Grid) -->
-        <section class="max-w-container-max mx-auto px-margin-desktop mb-section-gap">
-            <h2 class="font-headline-lg text-headline-lg text-on-surface text-center mb-16">Core Expertise</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter" id="strengths-grid">
+        <section class="max-w-[1280px] mx-auto px-5 md:px-16 mb-16 md:mb-[120px]">
+            <h2 class="font-headline-lg text-headline-lg text-on-surface text-center mb-10 md:mb-16">Core Expertise</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-gutter" id="strengths-grid">
                 <!-- Strength 1 -->
-                <div class="glass-card p-8 flex flex-col items-start gap-6 group">
-                    <div
-                        class="p-3 bg-secondary-container text-primary rounded-lg transition-colors group-hover:bg-primary group-hover:text-white">
+                <div class="glass-card p-6 md:p-8 flex flex-col items-start gap-4 md:gap-6 group">
+                    <div class="p-3 bg-secondary-container text-primary rounded-lg transition-colors group-hover:bg-primary group-hover:text-white">
                         <i class="w-8 h-8" data-lucide="server"></i>
                     </div>
                     <h3 class="font-headline-md text-headline-md text-on-surface">Python Development</h3>
@@ -219,9 +321,8 @@
                         development.</p>
                 </div>
                 <!-- Strength 2 -->
-                <div class="glass-card p-8 flex flex-col items-start gap-6 group">
-                    <div
-                        class="p-3 bg-secondary-container text-primary rounded-lg transition-colors group-hover:bg-primary group-hover:text-white">
+                <div class="glass-card p-6 md:p-8 flex flex-col items-start gap-4 md:gap-6 group">
+                    <div class="p-3 bg-secondary-container text-primary rounded-lg transition-colors group-hover:bg-primary group-hover:text-white">
                         <i class="w-8 h-8" data-lucide="layers"></i>
                     </div>
                     <h3 class="font-headline-md text-headline-md text-on-surface">Django Framework</h3>
@@ -230,51 +331,46 @@
                         practices.</p>
                 </div>
                 <!-- Strength 3 -->
-                <div class="glass-card p-8 flex flex-col items-start gap-6 group">
-                    <div
-                        class="p-3 bg-secondary-container text-primary rounded-lg transition-colors group-hover:bg-primary group-hover:text-white">
+                <div class="glass-card p-6 md:p-8 flex flex-col items-start gap-4 md:gap-6 group">
+                    <div class="p-3 bg-secondary-container text-primary rounded-lg transition-colors group-hover:bg-primary group-hover:text-white">
                         <i class="w-8 h-8" data-lucide="shield-check"></i>
                     </div>
-                    <h3 class="font-headline-md text-headline-md text-on-surface">REST APIs & SQL </h3>
+                    <h3 class="font-headline-md text-headline-md text-on-surface">REST APIs &amp; SQL</h3>
                     <p class="font-body-md text-body-md text-on-surface-variant">Developing RESTful APIs, managing SQL
                         databases, optimizing queries, and ensuring seamless communication between frontend and backend
                         systems.</p>
                 </div>
                 <!-- Strength 4 -->
-                <div class="glass-card p-8 flex flex-col items-start gap-6 group">
-                    <div
-                        class="p-3 bg-secondary-container text-primary rounded-lg transition-colors group-hover:bg-primary group-hover:text-white">
+                <div class="glass-card p-6 md:p-8 flex flex-col items-start gap-4 md:gap-6 group">
+                    <div class="p-3 bg-secondary-container text-primary rounded-lg transition-colors group-hover:bg-primary group-hover:text-white">
                         <i class="w-8 h-8" data-lucide="terminal"></i>
                     </div>
                     <h3 class="font-headline-md text-headline-md text-on-surface">Full Stack Development</h3>
                     <p class="font-body-md text-body-md text-on-surface-variant">Combining Python, Django, HTML, CSS,
-                        JavaScript, Bootstrap,Tailwind CSS and SQL to build responsive, user-friendly, and complete web
+                        JavaScript, Bootstrap, Tailwind CSS and SQL to build responsive, user-friendly, and complete web
                         solutions.</p>
                 </div>
             </div>
         </section>
+
         <!-- Professional Journey & Education (Two Column Layout) -->
-        <section class="max-w-container-max mx-auto px-margin-desktop mb-section-gap">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+        <section class="max-w-[1280px] mx-auto px-5 md:px-16 mb-16 md:mb-[120px]">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-16">
 
                 <!-- LEFT: Education -->
                 <div>
-                    <h2 class="font-headline-lg text-headline-lg text-on-surface mb-12 flex items-center gap-4">
+                    <h2 class="font-headline-lg text-headline-lg text-on-surface mb-10 md:mb-12 flex items-center gap-4">
                         <span class="material-symbols-outlined text-primary" style="font-size: 32px;">school</span>
                         Education
                     </h2>
-                    <div class="space-y-12 border-l-2 border-outline-variant/30 pl-8 relative">
+                    <div class="space-y-10 md:space-y-12 border-l-2 border-outline-variant/30 pl-6 md:pl-8 relative">
 
                         <!-- BCA -->
                         <div class="relative edu-item">
-                            <div
-                                class="absolute -left-[41px] top-0 w-4 h-4 rounded-full bg-primary ring-4 ring-background">
-                            </div>
+                            <div class="absolute -left-[33px] md:-left-[41px] top-0 w-4 h-4 rounded-full bg-primary ring-4 ring-background"></div>
                             <span class="font-accent-label text-accent-label text-primary uppercase">2022 — 2025</span>
                             <h3 class="font-headline-md text-headline-md text-on-surface mt-2">Bachelor of Computer Applications (BCA)</h3>
-                            <p class="font-body-md text-body-md text-on-surface-variant mt-1 italic">
-                                Rudra Goswami College
-                            </p>
+                            <p class="font-body-md text-body-md text-on-surface-variant mt-1 italic">Rudra Goswami College</p>
                             <p class="font-body-lg text-body-lg text-primary font-bold mt-4">CGPA: 8.55</p>
                             <p class="font-body-md text-body-md text-on-surface-variant mt-2 leading-relaxed">
                                 Graduated with a strong foundation in computer science and web development, gaining hands-on experience in Python, Django, SQL, HTML, CSS, JavaScript, and modern software development practices.
@@ -283,17 +379,11 @@
 
                         <!-- 12th Standard -->
                         <div class="relative edu-item">
-                            <div
-                                class="absolute -left-[41px] top-0 w-4 h-4 rounded-full bg-primary ring-4 ring-background">
-                            </div>
+                            <div class="absolute -left-[33px] md:-left-[41px] top-0 w-4 h-4 rounded-full bg-primary ring-4 ring-background"></div>
                             <span class="font-accent-label text-accent-label text-primary uppercase">2021 — 2022</span>
                             <h3 class="font-headline-md text-headline-md text-on-surface mt-2">Higher Secondary Education (12th)</h3>
-                            <p class="font-body-md text-body-md text-on-surface-variant mt-1 italic">
-                                Sankalp International School
-                            </p>
-                            <p class="font-body-lg text-body-lg text-primary font-bold mt-4">
-                                Percentage: 76.14%
-                            </p>
+                            <p class="font-body-md text-body-md text-on-surface-variant mt-1 italic">Sankalp International School</p>
+                            <p class="font-body-lg text-body-lg text-primary font-bold mt-4">Percentage: 76.14%</p>
                             <p class="font-body-md text-body-md text-on-surface-variant mt-2 leading-relaxed">
                                 Completed higher secondary education with a focus on academic excellence, analytical thinking, and foundational knowledge that supported further studies in computer applications.
                             </p>
@@ -301,18 +391,11 @@
 
                         <!-- 10th Standard -->
                         <div class="relative edu-item">
-                            <div
-                                class="absolute -left-[41px] top-0 w-4 h-4 rounded-full bg-primary ring-4 ring-background">
-                            </div>
+                            <div class="absolute -left-[33px] md:-left-[41px] top-0 w-4 h-4 rounded-full bg-primary ring-4 ring-background"></div>
                             <span class="font-accent-label text-accent-label text-primary uppercase">2019 — 2020</span>
                             <h3 class="font-headline-md text-headline-md text-on-surface mt-2">Secondary Education (10th)</h3>
-                            <p class="font-body-md text-body-md text-on-surface-variant mt-1 italic">
-                                Sankalp International School
-
-                            </p>
-                            <p class="font-body-lg text-body-lg text-primary font-bold mt-4">
-                                Percentage: 79.83%
-                            </p>
+                            <p class="font-body-md text-body-md text-on-surface-variant mt-1 italic">Sankalp International School</p>
+                            <p class="font-body-lg text-body-lg text-primary font-bold mt-4">Percentage: 79.83%</p>
                             <p class="font-body-md text-body-md text-on-surface-variant mt-2 leading-relaxed">
                                 Successfully completed secondary education while building strong problem-solving abilities, discipline, and a solid academic foundation.
                             </p>
@@ -322,56 +405,36 @@
                 </div>
 
                 <!-- RIGHT: Professional Journey -->
-                <div>
-                    <h2 class="font-headline-lg text-headline-lg text-on-surface mb-12 flex items-center gap-4">
-                        <span class="material-symbols-outlined text-primary"
-                            style="font-size: 32px;">work_history</span>
+                <div class="mt-4 lg:mt-0">
+                    <h2 class="font-headline-lg text-headline-lg text-on-surface mb-10 md:mb-12 flex items-center gap-4">
+                        <span class="material-symbols-outlined text-primary" style="font-size: 32px;">work_history</span>
                         Professional Journey
                     </h2>
-                    <div class="space-y-12 border-l-2 border-outline-variant/30 pl-8 relative">
+                    <div class="space-y-10 md:space-y-12 border-l-2 border-outline-variant/30 pl-6 md:pl-8 relative">
                         <!-- Job 1 -->
                         <div class="relative journey-item">
-                            <div
-                                class="absolute -left-[41px] top-0 w-4 h-4 rounded-full bg-primary ring-4 ring-background">
-                            </div>
+                            <div class="absolute -left-[33px] md:-left-[41px] top-0 w-4 h-4 rounded-full bg-primary ring-4 ring-background"></div>
                             <span class="font-accent-label text-accent-label text-primary uppercase">March - May 2026</span>
-                            <h3 class="font-headline-md text-headline-md text-on-surface mt-2">Python Django Developer
-                                Trainee</h3>
-                            <p class="font-body-md text-body-md text-on-surface-variant mt-1 italic">Amar InfoTech -
-                                ExcelPTP</p>
-                            <ul
-                                class="font-body-md text-body-md text-on-surface-variant mt-4 space-y-2 list-disc list-inside">
-                                <li>Developed scalable web applications using Python, Django, SQL, and modern web
-                                    technologies.</li>
-                                <li>Implemented authentication, CRUD operations, and efficient database management with
-                                    Django ORM.</li>
-                                <li>Built responsive user interfaces and integrated frontend components with backend
-                                    functionalities.</li>
-                                <li>Performed debugging, performance optimization, and version control using Git and
-                                    GitHub.</li>
+                            <h3 class="font-headline-md text-headline-md text-on-surface mt-2">Python Django Developer Trainee</h3>
+                            <p class="font-body-md text-body-md text-on-surface-variant mt-1 italic">Amar InfoTech - ExcelPTP</p>
+                            <ul class="font-body-md text-body-md text-on-surface-variant mt-4 space-y-2 list-disc list-inside">
+                                <li>Developed scalable web applications using Python, Django, SQL, and modern web technologies.</li>
+                                <li>Implemented authentication, CRUD operations, and efficient database management with Django ORM.</li>
+                                <li>Built responsive user interfaces and integrated frontend components with backend functionalities.</li>
+                                <li>Performed debugging, performance optimization, and version control using Git and GitHub.</li>
                             </ul>
                         </div>
                         <!-- Job 2 -->
                         <div class="relative journey-item">
-                            <div
-                                class="absolute -left-[41px] top-0 w-4 h-4 rounded-full bg-primary ring-4 ring-background">
-                            </div>
+                            <div class="absolute -left-[33px] md:-left-[41px] top-0 w-4 h-4 rounded-full bg-primary ring-4 ring-background"></div>
                             <span class="font-accent-label text-accent-label text-primary uppercase">Dec 2025 - Feb 2026</span>
-                            <h3 class="font-headline-md text-headline-md text-on-surface mt-2">Web Developer Trainee
-                            </h3>
-                            <p class="font-body-md text-body-md text-on-surface-variant mt-1 italic">Amar InfoTech -
-                                ExcelPTP</p>
-                            <ul
-                                class="font-body-md text-body-md text-on-surface-variant mt-4 space-y-2 list-disc list-inside">
-                                <li>Built responsive and visually appealing websites using modern frontend technologies
-                                    and best practices.</li>
-                                <li>Implemented interactive user interfaces, animations, and reusable components for
-                                    enhanced engagement.
-                                </li>
-                                <li>Optimized websites for performance, accessibility, and seamless experiences across
-                                    devices and browsers.</li>
-                                <li>Utilized Git, GitHub, and debugging tools to manage code, resolve issues, and
-                                    support project delivery.</li>
+                            <h3 class="font-headline-md text-headline-md text-on-surface mt-2">Web Developer Trainee</h3>
+                            <p class="font-body-md text-body-md text-on-surface-variant mt-1 italic">Amar InfoTech - ExcelPTP</p>
+                            <ul class="font-body-md text-body-md text-on-surface-variant mt-4 space-y-2 list-disc list-inside">
+                                <li>Built responsive and visually appealing websites using modern frontend technologies and best practices.</li>
+                                <li>Implemented interactive user interfaces, animations, and reusable components for enhanced engagement.</li>
+                                <li>Optimized websites for performance, accessibility, and seamless experiences across devices and browsers.</li>
+                                <li>Utilized Git, GitHub, and debugging tools to manage code, resolve issues, and support project delivery.</li>
                             </ul>
                         </div>
                     </div>
@@ -379,21 +442,20 @@
 
             </div>
         </section>
+
         <!-- Developer Philosophy -->
-        <section class="bg-surface-container-low py-section-gap overflow-hidden">
-            <div class="max-w-container-max mx-auto px-margin-desktop">
-                <div class="glass-card p-12 md:p-20 rounded-3xl relative overflow-hidden" id="philosophy-card">
+        <section class="bg-surface-container-low py-16 md:py-[120px] overflow-hidden">
+            <div class="max-w-[1280px] mx-auto px-5 md:px-16">
+                <div class="glass-card p-8 sm:p-12 md:p-20 rounded-3xl relative overflow-hidden" id="philosophy-card">
                     <div class="absolute top-0 right-0 w-1/2 h-full opacity-10">
                         <i class="w-96 h-96 -mr-20 -mt-20" data-lucide="code"></i>
                     </div>
                     <div class="relative z-10 max-w-3xl">
-                        <span
-                            class="font-accent-label text-accent-label uppercase tracking-widest text-primary block mb-6">DEVELOPMENT APPROACH
-                            </span>
-                        <h2 class="font-headline-xl text-headline-xl text-on-surface mb-8">Building Scalable Solutions<span
-                                class="text-primary italic underline decoration-2 underline-offset-8">That</span>,
-                           Deliver Results.</h2>
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mt-12">
+                        <span class="font-accent-label text-accent-label uppercase tracking-widest text-primary block mb-6">DEVELOPMENT APPROACH</span>
+                        <h2 class="font-headline-xl text-headline-xl text-on-surface mb-8">Building Scalable Solutions
+                            <span class="text-primary italic underline decoration-2 underline-offset-8">That</span>,
+                            Deliver Results.</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 md:gap-gutter mt-10 md:mt-12">
                             <div>
                                 <h4 class="font-headline-md text-headline-md text-on-surface mb-4">Backend Development</h4>
                                 <p class="font-body-md text-body-md text-on-surface-variant">Designing secure and maintainable Django applications with clean architecture and efficient database structures.</p>
@@ -412,21 +474,23 @@
             </div>
         </section>
     </main>
+
     <!-- Footer -->
-   <footer class="w-full py-section-gap px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-gutter bg-surface-container-lowest/80 backdrop-blur-xl dark:bg-inverse-surface/80 border-t border-outline-variant/30 shadow-lg">
-<div class="space-y-4 text-center md:text-left">
-<div class="font-headline-md text-headline-md text-primary font-bold">Matharu Yashmeet Kour</div>
-<p class="font-body-md text-body-md text-on-secondary-container dark:text-secondary-fixed-dim max-w-xs">
+    <footer class="w-full py-16 md:py-[120px] px-5 md:px-16 flex flex-col md:flex-row justify-between items-center gap-6 bg-surface-container-lowest/80 backdrop-blur-xl border-t border-outline-variant/30 shadow-lg text-center md:text-left">
+        <div class="space-y-4">
+            <div class="font-headline-md text-headline-md text-primary font-bold">Matharu Yashmeet Kour</div>
+            <p class="font-body-md text-body-md text-on-secondary-container max-w-xs mx-auto md:mx-0">
                 © 2026 Matharu Yashmeet Kour. Handcrafted with Dedication and love.
             </p>
-</div>
-<div class="flex gap-8">
-<a class="font-body-md text-body-md text-on-secondary-container dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300" href="https://www.linkedin.com/in/yashmeet-kour/">LinkedIn</a>
-<a class="font-body-md text-body-md text-on-secondary-container dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300" href="https://github.com/yashmeetkour-635">GitHub</a>
-<a class="font-body-md text-body-md text-on-secondary-container dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300" href="resume.html">Resume</a>
-<a class="font-body-md text-body-md text-on-secondary-container dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300" href="contact.html">Contact</a>
-</div>
-</footer>
+        </div>
+        <div class="flex gap-6 md:gap-8 flex-wrap justify-center">
+            <a class="font-body-md text-body-md text-on-secondary-container hover:text-primary transition-colors duration-300" href="https://www.linkedin.com/in/yashmeet-kour/">LinkedIn</a>
+            <a class="font-body-md text-body-md text-on-secondary-container hover:text-primary transition-colors duration-300" href="https://github.com/yashmeetkour-635">GitHub</a>
+            <a class="font-body-md text-body-md text-on-secondary-container hover:text-primary transition-colors duration-300" href="resume.html">Resume</a>
+            <a class="font-body-md text-body-md text-on-secondary-container hover:text-primary transition-colors duration-300" href="contact.html">Contact</a>
+        </div>
+    </footer>
+
     <script>
         // Initialize Lucide Icons
         lucide.createIcons();
@@ -434,66 +498,67 @@
         // GSAP Animations
         gsap.registerPlugin(ScrollTrigger);
 
-        // Intro section fade in
-        gsap.from("#intro-text", {
-            x: -50,
-            opacity: 0,
-            duration: 1,
-            ease: "power3.out"
-        });
-        gsap.from("#intro-image", {
-            x: 50,
-            opacity: 0,
-            duration: 1,
-            delay: 0.3,
-            ease: "power3.out"
-        });
+        gsap.from("#intro-text", { x: -50, opacity: 0, duration: 1, ease: "power3.out" });
+        gsap.from("#intro-image", { x: 50, opacity: 0, duration: 1, delay: 0.3, ease: "power3.out" });
 
-        // Strengths grid stagger
         gsap.utils.toArray("#strengths-grid > div").forEach((card) => {
             gsap.from(card, {
-                scrollTrigger: {
-                    trigger: card,
-                    start: "top 90%",
-                    toggleActions: "play none none none"
-                },
-                y: 30,
-                opacity: 0,
-                duration: 0.8,
-                ease: "power2.out"
+                scrollTrigger: { trigger: card, start: "top 90%", toggleActions: "play none none none" },
+                y: 30, opacity: 0, duration: 0.8, ease: "power2.out"
             });
         });
 
-        // Timeline items reveals
         gsap.from(".edu-item, .journey-item", {
-            scrollTrigger: {
-                trigger: ".edu-item",
-                start: "top 85%",
-            },
-            x: -20,
-            opacity: 0,
-            stagger: 0.2,
-            duration: 0.8,
-            ease: "power2.out"
+            scrollTrigger: { trigger: ".edu-item", start: "top 85%" },
+            x: -20, opacity: 0, stagger: 0.2, duration: 0.8, ease: "power2.out"
         });
 
-        // Philosophy card parallax/reveal
         gsap.from("#philosophy-card", {
-            scrollTrigger: {
-                trigger: "#philosophy-card",
-                start: "top 90%",
-            },
-            scale: 0.95,
-            opacity: 0,
-            duration: 1,
-            ease: "power2.out"
+            scrollTrigger: { trigger: "#philosophy-card", start: "top 90%" },
+            scale: 0.95, opacity: 0, duration: 1, ease: "power2.out"
         });
 
-        // Navigation state micro-interaction
+        // Navigation micro-interaction
         document.querySelectorAll('nav a').forEach(link => {
             link.addEventListener('click', () => {
                 gsap.to(link, { scale: 0.95, duration: 0.1, yoyo: true, repeat: 1 });
             });
+        });
+
+        // Hamburger Menu Toggle
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        hamburgerBtn.addEventListener('click', () => {
+            const isOpen = mobileMenu.classList.contains('open');
+
+            if (isOpen) {
+                mobileMenu.classList.remove('open');
+                hamburgerBtn.classList.remove('active');
+                hamburgerBtn.setAttribute('aria-expanded', 'false');
+            } else {
+                mobileMenu.classList.add('open');
+                hamburgerBtn.classList.add('active');
+                hamburgerBtn.setAttribute('aria-expanded', 'true');
+            }
+        });
+
+        // Close mobile menu when a link is clicked
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                hamburgerBtn.classList.remove('active');
+                hamburgerBtn.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        // Close mobile menu on resize to desktop
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 1024) {
+                mobileMenu.classList.remove('open');
+                hamburgerBtn.classList.remove('active');
+                hamburgerBtn.setAttribute('aria-expanded', 'false');
+            }
         });
     </script>
 </body>

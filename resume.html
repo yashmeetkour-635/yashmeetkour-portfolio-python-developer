@@ -7,15 +7,8 @@
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>Resume | Matharu Yashmeet Kour</title>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Outfit:wght@500;600;700&amp;family=Poppins:wght@500&amp;family=JetBrains+Mono:wght@400&amp;display=swap"
-        rel="stylesheet" />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
-        rel="stylesheet" />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
-        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Outfit:wght@500;600;700&amp;family=Poppins:wght@500&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
     <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
@@ -115,17 +108,8 @@
         }
 
         @keyframes pulse-ring {
-
-            0%,
-            100% {
-                transform: scale(1);
-                opacity: 1;
-            }
-
-            50% {
-                transform: scale(1.05);
-                opacity: 0.9;
-            }
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.9; }
         }
 
         .glass-card {
@@ -138,120 +122,339 @@
             background-image: radial-gradient(#E2E8F0 1px, transparent 1px);
             background-size: 24px 24px;
         }
+
+        /* ── RESPONSIVE STYLES (matching index.html patterns) ── */
+
+        #mobile-menu { display: none; }
+        #mobile-menu.open { display: flex; }
+
+        /* Headline XL on small screens */
+        @media (max-width: 767px) {
+            .font-headline-xl {
+                font-size: clamp(24px, 6vw, 40px) !important;
+            }
+            .font-headline-lg {
+                font-size: clamp(20px, 5vw, 32px) !important;
+            }
+        }
+
+        /* Section padding on mobile */
+        @media (max-width: 767px) {
+            .py-section-gap {
+                padding-top: 64px !important;
+                padding-bottom: 64px !important;
+            }
+        }
+
+        /* Footer */
+        @media (max-width: 767px) {
+            footer {
+                padding-left: 20px !important;
+                padding-right: 20px !important;
+                padding-top: 48px !important;
+                padding-bottom: 48px !important;
+            }
+        }
+
+        /* Hamburger */
+        #hamburger {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 4px;
+        }
+        #hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #161c22;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+        #hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        #hamburger.active span:nth-child(2) { opacity: 0; }
+        #hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        @media (min-width: 1024px) {
+            #hamburger { display: none; }
+        }
+
+        /* Mobile menu overlay */
+        #mobile-menu {
+            position: fixed;
+            top: 64px;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(194, 198, 214, 0.4);
+            flex-direction: column;
+            padding: 24px 20px;
+            gap: 20px;
+            z-index: 49;
+            box-shadow: 0 8px 32px rgba(0, 88, 190, 0.08);
+        }
+        #mobile-menu a {
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            font-weight: 500;
+            color: #424754;
+            padding: 8px 0;
+            border-bottom: 1px solid #e8eef6;
+            transition: color 0.2s;
+        }
+        #mobile-menu a:last-child { border-bottom: none; }
+        #mobile-menu a:hover { color: #0058be; }
+        #mobile-menu a.active { color: #0058be; font-weight: 700; }
+
+        .nav-brand {
+            font-size: clamp(14px, 3.5vw, 24px) !important;
+            white-space: nowrap;
+        }
+        .hire-btn {
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+
+        /* Action header: download button full width on very small screens */
+        @media (max-width: 480px) {
+            .download-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* Bottom CTA buttons: stack on mobile */
+        @media (max-width: 480px) {
+            .cta-buttons {
+                flex-direction: column !important;
+            }
+            .cta-buttons button {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* Footer links: wrap on mobile */
+        @media (max-width: 640px) {
+            .footer-links {
+                gap: 16px !important;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
     </style>
 </head>
 
 <body class="bg-background font-body-md text-on-surface selection:bg-primary-fixed-dim selection:text-on-primary-fixed">
-    <!-- TopNavBar -->
-    <header
-        class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-desktop py-4 max-w-container-max mx-auto bg-white/70 backdrop-blur-md dark:bg-on-surface/70 border-b border-white/50 dark:border-on-surface-variant/20 shadow-sm dark:shadow-none">
-        <div class="font-headline-md text-headline-md font-bold text-on-surface dark:text-inverse-on-surface">Matharu
-            Yashmeet Kour</div>
-        <nav class="hidden md:flex gap-8 items-center">
-            <a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:scale-105 hover:text-primary transition-all duration-300"
-                href="index.html">Home</a>
-            <a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:scale-105 hover:text-primary transition-all duration-300"
-                href="about.html">About</a>
-            <a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:scale-105 hover:text-primary transition-all duration-300"
-                href="skills.html">Skills</a>
-            <a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:scale-105 hover:text-primary transition-all duration-300"
-                href="projects.html">Projects</a>
-            <a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:scale-105 hover:text-primary transition-all duration-300"
-                href="experience.html">Experience</a>
-            <a class="font-body-md text-body-md text-primary dark:text-primary-fixed-dim font-bold relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-0.5 after:bg-primary"
-                href="resume.html">Resume</a>
-            <a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:scale-105 hover:text-primary transition-all duration-300"
-                href="contact.html">Contact</a>
-        </nav>
-      <button class="bg-primary text-on-primary px-6 py-2 rounded-full font-accent-label text-accent-label hover:scale-105 active:scale-95 transition-all duration-300"><a href="contact.html">Hire Me</a></button>
-    </header>
-    <main class="pt-32 pb-section-gap blueprint-bg min-h-screen">
-        <div class="max-w-4xl mx-auto px-margin-mobile md:px-0">
+
+    <!-- Top Navigation Bar — matches index.html structure -->
+    <nav class="fixed top-0 w-full z-50 bg-white/70 backdrop-blur-md border-b border-white/50 shadow-sm transition-all duration-300">
+        <div class="max-w-[1280px] mx-auto px-5 md:px-16">
+            <div class="flex justify-between items-center py-4" id="nav-inner">
+                <div class="nav-brand font-headline-md text-headline-md font-bold text-on-surface dark:text-inverse-on-surface">Matharu Yashmeet Kour</div>
+
+                <!-- Desktop Nav Links -->
+                <div class="hidden lg:flex gap-4 items-center">
+                    <a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:scale-105 hover:text-primary transition-all duration-300" href="index.html">Home</a>
+                    <a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:scale-105 hover:text-primary transition-all duration-300" href="about.html">About</a>
+                    <a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:scale-105 hover:text-primary transition-all duration-300" href="skills.html">Skills</a>
+                    <a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:scale-105 hover:text-primary transition-all duration-300" href="projects.html">Projects</a>
+                    <a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:scale-105 hover:text-primary transition-all duration-300" href="experience.html">Experience</a>
+                    <a class="font-body-md text-body-md text-primary dark:text-primary-fixed-dim font-bold relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-0.5 after:bg-primary" href="resume.html">Resume</a>
+                    <a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:scale-105 hover:text-primary transition-all duration-300" href="contact.html">Contact</a>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <button class="hire-btn bg-primary text-on-primary px-5  ml-1 md:px-6 py-2 rounded-full font-accent-label text-accent-label hover:scale-105 active:scale-95 transition-all duration-300">
+                        <a href="contact.html">Hire Me</a>
+                    </button>
+                    <!-- Hamburger -->
+                    <button id="hamburger" aria-label="Toggle navigation">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" role="navigation" aria-label="Mobile navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="skills.html">Skills</a>
+        <a href="projects.html">Projects</a>
+        <a href="experience.html">Experience</a>
+        <a class="active" href="resume.html">Resume</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <main class="pt-28 md:pt-32 pb-section-gap blueprint-bg min-h-screen">
+        <div class="max-w-4xl mx-auto px-5 md:px-0">
+
             <!-- Action Header -->
-            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 md:mb-12 gap-5 md:gap-6">
                 <div>
                     <h1 class="font-headline-xl text-headline-xl text-on-surface mb-2">Curriculum Vitae</h1>
-                    <p class="font-body-lg text-body-lg text-on-surface-variant">Detailed overview of professional
-                        milestones and technical proficiency.</p>
+                    <p class="font-body-lg text-body-lg text-on-surface-variant">Detailed overview of professional milestones and technical proficiency.</p>
                 </div>
                 <a href="assets/YashmeetKour_Python_Django_Developer_Fresher_Resume.pdf"
                     download="Matharu_Yashmeet_Kour_Resume.pdf"
-                    class="pulse-animation flex items-center gap-2 bg-primary text-on-primary px-8 py-4 rounded-xl font-accent-label text-accent-label uppercase tracking-widest hover:shadow-xl transition-shadow">
+                    class="download-btn pulse-animation flex items-center gap-2 bg-primary text-on-primary px-7 md:px-8 py-4 rounded-xl font-accent-label text-accent-label uppercase tracking-widest hover:shadow-xl transition-shadow">
                     <span class="material-symbols-outlined">download</span>
                     Download Resume
                 </a>
             </div>
-            <!-- Resume Canvas -->
-            <div class="glass-card p-6 md:p-10 rounded-2xl shadow-2xl">
 
+            <!-- Resume Canvas -->
+            <div class="glass-card p-4 md:p-10 rounded-2xl shadow-2xl">
                 <div class="flex justify-center">
                     <img src="assets/YashmeetKour_Python_Django_Developer_Fresher_Resume_page-0001.jpg"
                         alt="Matharu Yashmeet Kour Resume"
                         class="w-full max-w-5xl rounded-xl shadow-lg border border-outline-variant/20">
                 </div>
-
             </div>
-            <div>
-                <h3 class="font-headline-lg text-headline-lg text-on-surface mb-4 mt-12">Let's build something extraordinary
-                    together.</h3>
-                <p class="font-body-lg text-body-lg text-on-surface-variant mb-6">Currently open to senior engineering
-                    roles and technical architectural consulting.</p>
-                <div class="flex flex-wrap gap-4">
-                    <button
-                        class="bg-on-surface text-surface px-8 py-3 rounded-xl font-accent-label text-accent-label hover:bg-primary transition-colors">
+
+            <!-- Bottom CTA -->
+            <div class="mt-10 md:mt-12">
+                <h3 class="font-headline-lg text-headline-lg text-on-surface mb-4">Let's build something extraordinary together.</h3>
+                <p class="font-body-lg text-body-lg text-on-surface-variant mb-6">Currently open to senior engineering roles and technical architectural consulting.</p>
+                <div class="cta-buttons flex flex-wrap gap-4">
+                    <button class="bg-on-surface text-surface px-8 py-3 rounded-xl font-accent-label text-accent-label hover:bg-primary transition-colors">
                         <a href="contact.html">Contact Me</a>
                     </button>
-                    <button
-                        class="border border-outline-variant text-on-surface px-8 py-3 rounded-xl font-accent-label text-accent-label hover:bg-surface-container transition-colors">
+                    <button class="border border-outline-variant text-on-surface px-8 py-3 rounded-xl font-accent-label text-accent-label hover:bg-surface-container transition-colors">
                         <a href="https://github.com/yashmeetkour-635">View Github</a>
                     </button>
                 </div>
             </div>
-        </div>
+
         </div>
     </main>
+
     <!-- Footer -->
-    <footer
-        class="w-full py-section-gap px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-gutter bg-surface-container-lowest/80 backdrop-blur-xl dark:bg-inverse-surface/80 border-t border-outline-variant/30 shadow-lg">
+    <footer class="w-full py-16 md:py-section-gap px-5 md:px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-6 md:gap-gutter bg-surface-container-lowest/80 backdrop-blur-xl dark:bg-inverse-surface/80 border-t border-outline-variant/30 shadow-lg">
         <div class="font-headline-md text-headline-md text-primary font-bold">Matharu Yashmeet Kour</div>
-        <div class="flex gap-8 my-8 md:my-0">
-            <a class="font-body-md text-body-md text-on-secondary-container dark:text-secondary-fixed-dim hover:text-primary transition-colors duration-300"
-                href="#">LinkedIn</a>
-            <a class="font-body-md text-body-md text-on-secondary-container dark:text-secondary-fixed-dim hover:text-primary transition-colors duration-300"
-                href="#">GitHub</a>
-            <a class="font-body-md text-body-md text-primary font-bold hover:text-primary transition-colors duration-300"
-                href="#">Resume</a>
-            <a class="font-body-md text-body-md text-on-secondary-container dark:text-secondary-fixed-dim hover:text-primary transition-colors duration-300"
-                href="#">Privacy</a>
+        <div class="footer-links flex gap-6 md:gap-8 my-0 md:my-0 flex-wrap justify-center">
+            <a class="font-body-md text-body-md text-on-secondary-container dark:text-secondary-fixed-dim hover:text-primary transition-colors duration-300" href="https://www.linkedin.com/in/yashmeet-kour/">LinkedIn</a>
+            <a class="font-body-md text-body-md text-on-secondary-container dark:text-secondary-fixed-dim hover:text-primary transition-colors duration-300" href="https://github.com/yashmeetkour-635">GitHub</a>
+            <a class="font-body-md text-body-md text-primary font-bold hover:text-primary transition-colors duration-300" href="resume.html">Resume</a>
+            <a class="font-body-md text-body-md text-on-secondary-container dark:text-secondary-fixed-dim hover:text-primary transition-colors duration-300" href="contact.html">Contact</a>
         </div>
-        <div
-            class="font-body-md text-body-md text-on-secondary-container dark:text-secondary-fixed-dim text-center md:text-right">
-            © 2024 Matharu Yashmeet Kour. Handcrafted with Precision.
+        <div class="font-body-md text-body-md text-on-secondary-container dark:text-secondary-fixed-dim text-center md:text-right">
+            © 2026 Matharu Yashmeet Kour. Handcrafted with Precision.
         </div>
     </footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script>
-        // Smooth scroll for anchors
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
+        // ── Hamburger Toggle ──
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('open');
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('open');
             });
         });
 
-        // Sticky Nav Transparency Adjustment
+        // ── Smooth scroll for anchors ──
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // ── Sticky Nav shadow ──
         window.addEventListener('scroll', () => {
-            const header = document.querySelector('header');
+            const nav = document.querySelector('nav');
             if (window.scrollY > 20) {
-                header.classList.add('shadow-lg');
-                header.classList.remove('shadow-sm');
+                nav.classList.add('shadow-lg');
+                nav.classList.remove('shadow-sm');
             } else {
-                header.classList.add('shadow-sm');
-                header.classList.remove('shadow-lg');
+                nav.classList.add('shadow-sm');
+                nav.classList.remove('shadow-lg');
             }
         });
     </script>
+
+    <script>
+gsap.registerPlugin(ScrollTrigger);
+
+
+
+// Heading + description + button
+gsap.from("h1", {
+    y: 40,
+    opacity: 0,
+    duration: 1,
+    ease: "power3.out"
+});
+
+gsap.from(".download-btn", {
+    y: 30,
+    opacity: 0,
+    duration: 1,
+    delay: 0.3,
+    ease: "power3.out"
+});
+
+// Resume image card
+gsap.from(".glass-card", {
+    scrollTrigger: {
+        trigger: ".glass-card",
+        start: "top 80%"
+    },
+    y: 80,
+    opacity: 0,
+    duration: 1,
+    ease: "power3.out"
+});
+
+// Resume image
+gsap.from(".glass-card img", {
+    scrollTrigger: {
+        trigger: ".glass-card img",
+        start: "top 80%"
+    },
+    scale: 0.9,
+    opacity: 0,
+    duration: 1.2,
+    ease: "power2.out"
+});
+
+// Bottom CTA
+gsap.from(".mt-10", {
+    scrollTrigger: {
+        trigger: ".mt-10",
+        start: "top 85%"
+    },
+    y: 60,
+    opacity: 0,
+    duration: 1
+});
+
+// Footer
+gsap.from("footer", {
+    scrollTrigger: {
+        trigger: "footer",
+        start: "top 90%"
+    },
+    y: 50,
+    opacity: 0,
+    duration: 1
+});
+</script>
 </body>
 
 </html>

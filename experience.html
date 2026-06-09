@@ -1,339 +1,550 @@
 <!DOCTYPE html>
 
-<html class="scroll-smooth" lang="en"><head>
+<html class="scroll-smooth" lang="en">
+<head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Experience | Matharu Yashmeet Kour</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Outfit:wght@500;600;700&amp;family=Poppins:wght@500&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 <script id="tailwind-config">
-      tailwind.config = {
+    tailwind.config = {
         darkMode: "class",
         theme: {
-          extend: {
-            "colors": {
-                "tertiary-fixed-dim": "#c4c7c9",
-                "surface-dim": "#d4dbe2",
-                "on-surface": "#161c22",
-                "inverse-on-surface": "#ebf1f9",
-                "outline": "#727785",
-                "tertiary-fixed": "#e0e3e5",
-                "surface-container-high": "#e3e9f1",
-                "surface": "#f6f9ff",
-                "secondary-fixed": "#d8e3fb",
-                "surface-bright": "#f6f9ff",
-                "on-error": "#ffffff",
-                "on-tertiary-fixed-variant": "#444749",
-                "secondary-fixed-dim": "#bcc7de",
-                "surface-container": "#e8eef6",
-                "on-primary-container": "#fefcff",
-                "on-secondary-container": "#586377",
-                "primary-fixed-dim": "#adc6ff",
-                "outline-variant": "#c2c6d6",
-                "on-tertiary": "#ffffff",
-                "surface-tint": "#005ac2",
-                "secondary": "#545f73",
-                "surface-variant": "#dde3eb",
-                "on-primary": "#ffffff",
-                "primary-fixed": "#d8e2ff",
-                "tertiary-container": "#727577",
-                "primary-container": "#2170e4",
-                "tertiary": "#595c5e",
-                "on-primary-fixed": "#001a42",
-                "on-secondary": "#ffffff",
-                "surface-container-lowest": "#ffffff",
-                "on-background": "#161c22",
-                "surface-container-highest": "#dde3eb",
-                "on-tertiary-fixed": "#191c1e",
-                "error-container": "#ffdad6",
-                "primary": "#0058be",
-                "on-secondary-fixed": "#111c2d",
-                "inverse-surface": "#2b3137",
-                "inverse-primary": "#adc6ff",
-                "on-error-container": "#93000a",
-                "error": "#ba1a1a",
-                "background": "#f6f9ff",
-                "on-surface-variant": "#586377",
-                "on-secondary-container": "#586377",
+            extend: {
+                "colors": {
+                    "tertiary-fixed-dim": "#c4c7c9",
+                    "surface-dim": "#d4dbe2",
+                    "on-surface": "#161c22",
+                    "inverse-on-surface": "#ebf1f9",
+                    "outline": "#727785",
+                    "tertiary-fixed": "#e0e3e5",
+                    "surface-container-high": "#e3e9f1",
+                    "surface": "#f6f9ff",
+                    "secondary-fixed": "#d8e3fb",
+                    "surface-bright": "#f6f9ff",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed-variant": "#444749",
+                    "secondary-fixed-dim": "#bcc7de",
+                    "surface-container": "#e8eef6",
+                    "on-primary-container": "#fefcff",
+                    "on-secondary-container": "#586377",
+                    "primary-fixed-dim": "#adc6ff",
+                    "outline-variant": "#c2c6d6",
+                    "on-tertiary": "#ffffff",
+                    "surface-tint": "#005ac2",
+                    "secondary": "#545f73",
+                    "surface-variant": "#dde3eb",
+                    "on-primary": "#ffffff",
+                    "primary-fixed": "#d8e2ff",
+                    "tertiary-container": "#727577",
+                    "primary-container": "#2170e4",
+                    "tertiary": "#595c5e",
+                    "on-primary-fixed": "#001a42",
+                    "on-secondary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-background": "#161c22",
+                    "surface-container-highest": "#dde3eb",
+                    "on-tertiary-fixed": "#191c1e",
+                    "error-container": "#ffdad6",
+                    "primary": "#0058be",
+                    "on-secondary-fixed": "#111c2d",
+                    "inverse-surface": "#2b3137",
+                    "inverse-primary": "#adc6ff",
+                    "on-error-container": "#93000a",
+                    "error": "#ba1a1a",
+                    "background": "#f6f9ff",
+                    "on-surface-variant": "#586377",
+                },
+                "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+                },
+                "spacing": {
+                    "margin-desktop": "64px",
+                    "margin-mobile": "20px",
+                    "section-gap": "120px",
+                    "unit": "8px",
+                    "container-max": "1280px",
+                    "gutter": "24px"
+                },
+                "fontFamily": {
+                    "code-snippet": ["JetBrains Mono"],
+                    "body-md": ["Inter"],
+                    "display-lg-mobile": ["Outfit"],
+                    "headline-lg": ["Outfit"],
+                    "display-lg": ["Outfit"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Outfit"],
+                    "accent-label": ["Poppins"],
+                    "headline-xl": ["Outfit"]
+                },
+                "fontSize": {
+                    "code-snippet": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "display-lg-mobile": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "display-lg": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "accent-label": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-xl": ["48px", {"lineHeight": "1.2", "fontWeight": "600"}]
+                }
             },
-            "borderRadius": {
-                "DEFAULT": "0.25rem",
-                "lg": "0.5rem",
-                "xl": "0.75rem",
-                "full": "9999px"
-            },
-            "spacing": {
-                "margin-desktop": "64px",
-                "margin-mobile": "20px",
-                "section-gap": "120px",
-                "unit": "8px",
-                "container-max": "1280px",
-                "gutter": "24px"
-            },
-            "fontFamily": {
-                "code-snippet": ["JetBrains Mono"],
-                "body-md": ["Inter"],
-                "display-lg-mobile": ["Outfit"],
-                "headline-lg": ["Outfit"],
-                "display-lg": ["Outfit"],
-                "body-lg": ["Inter"],
-                "headline-md": ["Outfit"],
-                "accent-label": ["Poppins"],
-                "headline-xl": ["Outfit"]
-            },
-            "fontSize": {
-                "code-snippet": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
-                "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
-                "display-lg-mobile": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
-                "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
-                "display-lg": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
-                "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
-                "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "500"}],
-                "accent-label": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "500"}],
-                "headline-xl": ["48px", {"lineHeight": "1.2", "fontWeight": "600"}]
-            }
-          },
         },
-      }
-    </script>
+    }
+</script>
 <style>
-        .glass-card {
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.5);
-            box-shadow: 0px 20px 40px rgba(22, 28, 34, 0.04);
+    .glass-card {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        box-shadow: 0px 20px 40px rgba(22, 28, 34, 0.04);
+    }
+    .blueprint-bg {
+        background-image: radial-gradient(#E2E8F0 1px, transparent 1px);
+        background-size: 24px 24px;
+    }
+    .timeline-line {
+        background: linear-gradient(to bottom, transparent, #0058be 15%, #0058be 85%, transparent);
+    }
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        vertical-align: middle;
+    }
+
+    /* ── RESPONSIVE STYLES (matching index.html patterns) ── */
+
+    /* Mobile nav toggle */
+    #mobile-menu {
+        display: none;
+    }
+    #mobile-menu.open {
+        display: flex;
+    }
+
+    /* Hero display font: scale down on small screens */
+    @media (max-width: 767px) {
+        h1.font-display-lg {
+            font-size: clamp(36px, 10vw, 64px) !important;
+            line-height: 1.15 !important;
         }
-        .blueprint-bg {
-            background-image: radial-gradient(#E2E8F0 1px, transparent 1px);
-            background-size: 24px 24px;
+    }
+
+    /* Headline XL on small screens */
+    @media (max-width: 767px) {
+        .font-headline-xl {
+            font-size: clamp(24px, 6vw, 40px) !important;
         }
-        .timeline-line {
-            background: linear-gradient(to bottom, transparent, #0058be 15%, #0058be 85%, transparent);
+    }
+
+    /* Section padding on mobile */
+    @media (max-width: 767px) {
+        .px-margin-desktop {
+            padding-left: 20px !important;
+            padding-right: 20px !important;
         }
-    </style>
+        .py-section-gap {
+            padding-top: 64px !important;
+            padding-bottom: 64px !important;
+        }
+        .mb-section-gap {
+            margin-bottom: 64px !important;
+        }
+        .mt-section-gap {
+            margin-top: 64px !important;
+        }
+    }
+
+    /* Footer: stack on mobile */
+    @media (max-width: 767px) {
+        footer {
+            padding-left: 20px !important;
+            padding-right: 20px !important;
+            padding-top: 48px !important;
+            padding-bottom: 48px !important;
+        }
+    }
+
+    /* Hamburger button */
+    #hamburger {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        padding: 4px;
+    }
+    #hamburger span {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: #161c22;
+        border-radius: 2px;
+        transition: all 0.3s ease;
+    }
+    #hamburger.active span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+    #hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+    #hamburger.active span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    @media (min-width: 1024px) {
+        #hamburger { display: none; }
+    }
+
+    /* Mobile menu overlay */
+    #mobile-menu {
+        position: fixed;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: rgba(255, 255, 255, 0.97);
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid rgba(194, 198, 214, 0.4);
+        flex-direction: column;
+        padding: 24px 20px;
+        gap: 20px;
+        z-index: 49;
+        box-shadow: 0 8px 32px rgba(0, 88, 190, 0.08);
+    }
+    #mobile-menu a {
+        font-family: 'Inter', sans-serif;
+        font-size: 16px;
+        font-weight: 500;
+        color: #424754;
+        padding: 8px 0;
+        border-bottom: 1px solid #e8eef6;
+        transition: color 0.2s;
+    }
+    #mobile-menu a:last-child { border-bottom: none; }
+    #mobile-menu a:hover { color: #0058be; }
+    #mobile-menu a.active { color: #0058be; font-weight: 700; }
+
+    /* Nav brand clamp */
+    .nav-brand {
+        font-size: clamp(14px, 3.5vw, 24px) !important;
+        white-space: nowrap;
+    }
+    .hire-btn {
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+
+    /* Timeline: single column on mobile */
+    @media (max-width: 767px) {
+        .timeline-item {
+            grid-template-columns: 1fr !important;
+            margin-bottom: 40px !important;
+            padding-left: 24px;
+        }
+        /* Show left-side line on mobile */
+        .timeline-left-line {
+            display: block !important;
+        }
+        /* Hide desktop center marker on mobile */
+        .timeline-marker {
+            left: 0 !important;
+            transform: translateX(-50%) !important;
+        }
+        /* On mobile all cards are full width, remove right/left padding offsets */
+        .md\:pr-12 { padding-right: 0 !important; }
+        .md\:pl-12 { padding-left: 0 !important; }
+        .md\:text-right { text-align: left !important; }
+        /* Reverse flex items back to normal on mobile */
+        .md\:flex-row-reverse { flex-direction: row !important; }
+        /* All cards visible, no hidden order shuffling */
+        .order-2 { order: 1 !important; }
+        .order-1 { order: 0 !important; }
+        /* Hide the empty spacer col on mobile */
+        .timeline-spacer { display: none !important; }
+    }
+
+    /* Glass card padding on small screens */
+    @media (max-width: 640px) {
+        .glass-card.p-8 {
+            padding: 20px !important;
+        }
+        .glass-card.p-12 {
+            padding: 24px !important;
+        }
+    }
+
+    /* CTA buttons stack on mobile */
+    @media (max-width: 480px) {
+        .cta-buttons {
+            flex-direction: column !important;
+            align-items: center !important;
+        }
+        .cta-buttons a,
+        .cta-buttons button {
+            width: 100%;
+            text-align: center;
+        }
+    }
+
+    /* Timeline vertical line: left-aligned on mobile */
+    @media (max-width: 767px) {
+        .timeline-center-line {
+            left: 8px !important;
+            transform: none !important;
+        }
+        .timeline-marker {
+            left: 8px !important;
+            transform: translateX(-50%) !important;
+        }
+    }
+</style>
 </head>
 <body class="bg-background font-body-md text-on-surface selection:bg-primary/20 selection:text-primary">
-<!-- Top Navigation Bar -->
-<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-desktop py-4 max-w-container-max mx-auto bg-white/70 backdrop-blur-md transition-all duration-300 border-b border-white/50">
-<div class="font-headline-md text-headline-md font-bold text-on-surface">Matharu Yashmeet Kour</div>
-<nav class="hidden md:flex items-center gap-8">
-<a class="font-body-md text-body-md text-on-surface-variant hover:scale-105 hover:text-primary transition-all duration-300" href="index.html">Home</a>
-<a class="font-body-md text-body-md text-on-surface-variant hover:scale-105 hover:text-primary transition-all duration-300" href="about.html">About</a>
-<a class="font-body-md text-body-md text-on-surface-variant hover:scale-105 hover:text-primary transition-all duration-300" href="skills.html">Skills</a>
-<a class="font-body-md text-body-md text-on-surface-variant hover:scale-105 hover:text-primary transition-all duration-300" href="projects.html">Projects</a>
-<a class="font-body-md text-body-md text-primary font-bold relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-0.5 after:bg-primary" href="experience.html">Experience</a>
-<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:scale-105 hover:text-primary transition-all duration-300" href="resume.html">Resume</a>
-<a class="font-body-md text-body-md text-on-surface-variant hover:scale-105 hover:text-primary transition-all duration-300" href="contact.html">Contact</a>
+
+<!-- Top Navigation Bar — matches index.html structure -->
+<nav class="fixed top-0 w-full z-50 bg-white/70 backdrop-blur-md border-b border-white/50 shadow-sm transition-all duration-300">
+    <div class="max-w-[1280px] mx-auto px-5 md:px-16">
+        <div class="flex justify-between items-center py-4" id="nav-inner">
+            <div class="nav-brand font-headline-md text-headline-md font-bold text-on-surface">Matharu Yashmeet Kour</div>
+
+            <!-- Desktop Nav Links -->
+            <div class="hidden lg:flex items-center gap-6">
+                <a class="font-body-md text-body-md text-on-surface-variant hover:scale-105 hover:text-primary transition-all duration-300" href="index.html">Home</a>
+                <a class="font-body-md text-body-md text-on-surface-variant hover:scale-105 hover:text-primary transition-all duration-300" href="about.html">About</a>
+                <a class="font-body-md text-body-md text-on-surface-variant hover:scale-105 hover:text-primary transition-all duration-300" href="skills.html">Skills</a>
+                <a class="font-body-md text-body-md text-on-surface-variant hover:scale-105 hover:text-primary transition-all duration-300" href="projects.html">Projects</a>
+                <a class="font-body-md text-body-md text-primary font-bold relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-0.5 after:bg-primary" href="experience.html">Experience</a>
+                <a class="font-body-md text-body-md text-on-surface-variant hover:scale-105 hover:text-primary transition-all duration-300" href="resume.html">Resume</a>
+                <a class="font-body-md text-body-md text-on-surface-variant hover:scale-105 hover:text-primary transition-all duration-300" href="contact.html">Contact</a>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <button class="hire-btn bg-primary text-on-primary px-5 ml-1 md:px-6 py-2 rounded-full font-accent-label text-accent-label hover:scale-105 active:scale-95 transition-all duration-300">
+                    <a href="contact.html">Hire Me</a>
+                </button>
+                <!-- Hamburger -->
+                <button id="hamburger" aria-label="Toggle navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </div>
 </nav>
-<button class="bg-primary text-on-primary px-6 py-2 rounded-full font-accent-label text-accent-label hover:scale-105 active:scale-95 transition-all duration-300"><a href="contact.html">Hire Me</a></button>
-</header>
-<main class="blueprint-bg min-h-screen pt-40 pb-section-gap">
-<div class="max-w-container-max mx-auto px-margin-desktop">
-<!-- Hero Header -->
-<div class="mb-section-gap max-w-3xl">
-<span class="font-accent-label text-accent-label text-primary uppercase tracking-widest mb-4 block">Professional Journey</span>
-<h1 id="experience-heading"
-    class="font-display-lg text-display-lg text-on-surface mb-6 leading-tight overflow-hidden">
-    
-    <span class="heading-word inline-block">Engineering</span>
-    <span class="heading-word inline-block">Growth</span>
-    <span class="heading-word inline-block">Through</span>
-    <span class="heading-word inline-block">Code</span>
-    
-</h1>
-<p class="font-body-lg text-body-lg text-on-surface-variant">Hands-on experience in Python Django development, transforming ideas into functional web solutions while continuously expanding my technical expertise.</p>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu" role="navigation" aria-label="Mobile navigation">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="skills.html">Skills</a>
+    <a href="projects.html">Projects</a>
+    <a class="active" href="experience.html">Experience</a>
+    <a href="resume.html">Resume</a>
+    <a href="contact.html">Contact</a>
 </div>
-<!-- Experience Timeline Container -->
-<div class="relative">
-<!-- Vertical Center Line -->
-<div class="absolute left-0 md:left-1/2 top-0 bottom-0 w-px timeline-line -translate-x-1/2 opacity-30"></div>
-<!-- Timeline Entry 1 -->
-<div class="timeline-item relative grid md:grid-cols-2 gap-gutter mb-32 opacity-0 translate-y-10">
-<div class="md:text-right md:pr-12 order-2 md:order-1">
-<div class="glass-card p-8 rounded-xl relative group">
-<!-- Lit Edge Animation -->
-<div class="absolute top-0 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-500"></div>
-<span class="font-accent-label text-accent-label text-primary mb-2 block uppercase">March — May 2026</span>
-<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Python Django Developer</h3>
-<h4 class="font-body-md text-body-md text-secondary font-medium mb-6">Amar Infotech</h4>
-<ul class="space-y-4 text-left md:text-right list-none">
-<li class="flex items-start md:flex-row-reverse gap-3 text-on-surface-variant font-body-md">
-<span class="material-symbols-outlined text-primary text-[20px] mt-1 shrink-0">terminal</span>
-<span>Developed and maintained web applications using Python, Django, HTML, CSS, Bootstrap, JavaScript, and SQL.</span>
-</li>
-<li class="flex items-start md:flex-row-reverse gap-3 text-on-surface-variant font-body-md">
-<span class="material-symbols-outlined text-primary text-[20px] mt-1 shrink-0">database</span>
-<span>Built responsive user interfaces and integrated backend functionality to create user-friendly web applications.</span>
-</li>
-<li class="flex items-start md:flex-row-reverse gap-3 text-on-surface-variant font-body-md">
-<span class="material-symbols-outlined text-primary text-[20px] mt-1 shrink-0">shield_lock</span>
-<span>Designed and managed database models using Django ORM and performed CRUD operations efficiently.</span>
-</li>
-<li class="flex items-start md:flex-row-reverse gap-3 text-on-surface-variant font-body-md">
-<span class="material-symbols-outlined text-primary text-[20px] mt-1 shrink-0">bug_report</span>
-<span>Implemented authentication features including user registration, login, password reset, and role-based access control.</span>
-</li>
-</ul>
-</div>
-</div>
-<!-- Marker -->
-<div class="absolute left-0 md:left-1/2 top-10 w-4 h-4 rounded-full bg-white border-4 border-primary -translate-x-1/2 z-10 hidden md:block"></div>
-<div class="order-1 md:order-2"></div>
-</div>
-<!-- Timeline Entry 2 -->
-<div class="timeline-item relative grid md:grid-cols-2 gap-gutter mb-32 opacity-0 translate-y-10">
-<div class="order-1 md:order-1"></div>
-<!-- Marker -->
-<div class="absolute left-0 md:left-1/2 top-10 w-4 h-4 rounded-full bg-white border-4 border-primary -translate-x-1/2 z-10 hidden md:block"></div>
-<div class="md:pl-12 order-2 md:order-2">
-<div class="glass-card p-8 rounded-xl relative group">
-<!-- Lit Edge Animation -->
-<div class="absolute top-0 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-500"></div>
-<span class="font-accent-label text-accent-label text-primary mb-2 block uppercase">Dec 2025 — Feb 2026</span>
-<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Web Developer Trainee</h3>
-<h4 class="font-body-md text-body-md text-secondary font-medium mb-6">Amar Infotech</h4>
-<ul class="space-y-4 text-left list-none">
-<li class="flex items-start gap-3 text-on-surface-variant font-body-md">
-<span class="material-symbols-outlined text-primary text-[20px] mt-1 shrink-0">devices</span>
-<span>Developed responsive and user-friendly websites using HTML, CSS, Bootstrap, JavaScript, Python, and Django.</span>
-</li>
-<li class="flex items-start gap-3 text-on-surface-variant font-body-md">
-<span class="material-symbols-outlined text-primary text-[20px] mt-1 shrink-0">animation</span>
-<span>Designed and implemented web pages that worked seamlessly across desktop, tablet, and mobile devices.
-<li class="flex items-start gap-3 text-on-surface-variant font-body-md">
-<span class="material-symbols-outlined text-primary text-[20px] mt-1 shrink-0">speed</span>
-<span>Built dynamic website features and integrated frontend interfaces with backend functionality.</span>
-</li>
-<li class="flex items-start gap-3 text-on-surface-variant font-body-md">
-<span class="material-symbols-outlined text-primary text-[20px] mt-1 shrink-0">account_tree</span>
-<span>Tested, debugged, and optimized websites to improve performance and user experience.</span>
-</li>
-</ul>
-</div>
-</div>
-</div>
-</div>
-<!-- Call to Action Section -->
-<div class="mt-section-gap flex flex-col items-center">
-<div class="glass-card p-12 rounded-2xl text-center max-w-4xl w-full">
-<h2 class="font-headline-xl text-headline-xl text-on-surface mb-6">Ready to build something exceptional?</h2>
-<p class="font-body-lg text-body-lg text-on-surface-variant mb-10">I am currently open to new opportunities where technical rigor meets creative architectural challenges.</p>
-<div class="flex flex-col sm:flex-row justify-center gap-4">
-<a href="assets/YashmeetKour_Python_Django_Developer_Fresher_Resume.pdf"
-   download="Matharu_Yashmeet_Kour_Resume.pdf"
-   class="inline-flex items-center justify-center
-          bg-primary text-white
-          px-10 py-5
-          rounded-full
-          text-lg font-medium
-          shadow-lg shadow-primary/20
-          hover:scale-105 hover:shadow-xl
-          active:scale-95
-          transition-all duration-300">
-    Download Resume
-</a>
-<button class="border border-outline text-on-surface-variant px-8 py-4 rounded-full font-body-md text-body-md hover:scale-105 hover:bg-surface-variant active:scale-95 transition-all duration-300">
-                           <a href="https://github.com/yashmeetkour-635"> View Github</a>
-                        </button>
-</div>
-</div>
-</div>
-</div>
+
+<main class="blueprint-bg min-h-screen pt-28 md:pt-40 pb-section-gap">
+    <div class="max-w-container-max mx-auto px-5 md:px-margin-desktop">
+
+        <!-- Hero Header -->
+        <div class="mb-16 md:mb-section-gap max-w-3xl">
+            <span class="font-accent-label text-accent-label text-primary uppercase tracking-widest mb-4 block">Professional Journey</span>
+            <h1 id="experience-heading"
+                class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-6 leading-tight overflow-hidden">
+                <span class="heading-word inline-block">Engineering</span>
+                <span class="heading-word inline-block">Growth</span>
+                <span class="heading-word inline-block">Through</span>
+                <span class="heading-word inline-block">Code</span>
+            </h1>
+            <p class="font-body-lg text-body-lg text-on-surface-variant">Hands-on experience in Python Django development, transforming ideas into functional web solutions while continuously expanding my technical expertise.</p>
+        </div>
+
+        <!-- Experience Timeline Container -->
+        <div class="relative">
+            <!-- Vertical Center Line -->
+            <div class="timeline-center-line absolute left-2 md:left-1/2 top-0 bottom-0 w-px timeline-line md:-translate-x-1/2 opacity-30"></div>
+
+            <!-- Timeline Entry 1 -->
+            <div class="timeline-item relative grid md:grid-cols-2 gap-gutter mb-16 md:mb-32 opacity-0 translate-y-10">
+                <div class="md:text-right md:pr-12 order-2 md:order-1 pl-8 md:pl-0">
+                    <div class="glass-card p-6 md:p-8 rounded-xl relative group">
+                        <div class="absolute top-0 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-500"></div>
+                        <span class="font-accent-label text-accent-label text-primary mb-2 block uppercase">March — May 2026</span>
+                        <h3 class="font-headline-md text-headline-md text-on-surface mb-1">Python Django Developer</h3>
+                        <h4 class="font-body-md text-body-md text-secondary font-medium mb-5 md:mb-6">Amar Infotech</h4>
+                        <ul class="space-y-4 text-left list-none">
+                            <li class="flex items-start gap-3 text-on-surface-variant font-body-md">
+                                <span class="material-symbols-outlined text-primary text-[20px] mt-1 shrink-0">terminal</span>
+                                <span>Developed and maintained web applications using Python, Django, HTML, CSS, Bootstrap, JavaScript, and SQL.</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-on-surface-variant font-body-md">
+                                <span class="material-symbols-outlined text-primary text-[20px] mt-1 shrink-0">database</span>
+                                <span>Built responsive user interfaces and integrated backend functionality to create user-friendly web applications.</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-on-surface-variant font-body-md">
+                                <span class="material-symbols-outlined text-primary text-[20px] mt-1 shrink-0">shield_lock</span>
+                                <span>Designed and managed database models using Django ORM and performed CRUD operations efficiently.</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-on-surface-variant font-body-md">
+                                <span class="material-symbols-outlined text-primary text-[20px] mt-1 shrink-0">bug_report</span>
+                                <span>Implemented authentication features including user registration, login, password reset, and role-based access control.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Marker -->
+                <div class="timeline-marker absolute left-2 md:left-1/2 top-10 w-4 h-4 rounded-full bg-white border-4 border-primary -translate-x-1/2 z-10"></div>
+                <!-- Spacer col (hidden on mobile) -->
+                <div class="timeline-spacer order-1 md:order-2 hidden md:block"></div>
+            </div>
+
+            <!-- Timeline Entry 2 -->
+            <div class="timeline-item relative grid md:grid-cols-2 gap-gutter mb-16 md:mb-32 opacity-0 translate-y-10">
+                <!-- Spacer col (hidden on mobile) -->
+                <div class="timeline-spacer order-2 md:order-1 hidden md:block"></div>
+                <!-- Marker -->
+                <div class="timeline-marker absolute left-2 md:left-1/2 top-10 w-4 h-4 rounded-full bg-white border-4 border-primary -translate-x-1/2 z-10"></div>
+                <div class="md:pl-12 order-1 md:order-2 pl-8 md:pl-12">
+                    <div class="glass-card p-6 md:p-8 rounded-xl relative group">
+                        <div class="absolute top-0 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-500"></div>
+                        <span class="font-accent-label text-accent-label text-primary mb-2 block uppercase">Dec 2025 — Feb 2026</span>
+                        <h3 class="font-headline-md text-headline-md text-on-surface mb-1">Web Developer Trainee</h3>
+                        <h4 class="font-body-md text-body-md text-secondary font-medium mb-5 md:mb-6">Amar Infotech</h4>
+                        <ul class="space-y-4 text-left list-none">
+                            <li class="flex items-start gap-3 text-on-surface-variant font-body-md">
+                                <span class="material-symbols-outlined text-primary text-[20px] mt-1 shrink-0">devices</span>
+                                <span>Developed responsive and user-friendly websites using HTML, CSS, Bootstrap, JavaScript, Python, and Django.</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-on-surface-variant font-body-md">
+                                <span class="material-symbols-outlined text-primary text-[20px] mt-1 shrink-0">animation</span>
+                                <span>Designed and implemented web pages that worked seamlessly across desktop, tablet, and mobile devices.</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-on-surface-variant font-body-md">
+                                <span class="material-symbols-outlined text-primary text-[20px] mt-1 shrink-0">speed</span>
+                                <span>Built dynamic website features and integrated frontend interfaces with backend functionality.</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-on-surface-variant font-body-md">
+                                <span class="material-symbols-outlined text-primary text-[20px] mt-1 shrink-0">account_tree</span>
+                                <span>Tested, debugged, and optimized websites to improve performance and user experience.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Call to Action Section -->
+        <div class="mt-16 md:mt-section-gap flex flex-col items-center">
+            <div class="glass-card p-6 sm:p-8 md:p-12 rounded-2xl text-center max-w-4xl w-full">
+                <h2 class="font-headline-xl text-headline-xl text-on-surface mb-4 md:mb-6">Ready to build something exceptional?</h2>
+                <p class="font-body-lg text-body-lg text-on-surface-variant mb-8 md:mb-10">I am currently open to new opportunities where technical rigor meets creative architectural challenges.</p>
+                <div class="cta-buttons flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="assets/YashmeetKour_Python_Django_Developer_Fresher_Resume.pdf"
+                       download="Matharu_Yashmeet_Kour_Resume.pdf"
+                       class="inline-flex items-center justify-center bg-primary text-white px-8 md:px-10 py-4 md:py-5 rounded-full text-lg font-medium shadow-lg shadow-primary/20 hover:scale-105 hover:shadow-xl active:scale-95 transition-all duration-300">
+                        Download Resume
+                    </a>
+                    <button class="border border-outline text-on-surface-variant px-8 md:px-8 py-4 rounded-full font-body-md text-body-md hover:scale-105 hover:bg-surface-variant active:scale-95 transition-all duration-300">
+                        <a href="https://github.com/yashmeetkour-635">View Github</a>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
 </main>
+
 <!-- Footer -->
-<footer class="w-full py-section-gap px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-gutter bg-surface-container-lowest/80 backdrop-blur-xl dark:bg-inverse-surface/80 border-t border-outline-variant/30 shadow-lg">
-<div class="space-y-4 text-center md:text-left">
-<div class="font-headline-md text-headline-md text-primary font-bold">Matharu Yashmeet Kour</div>
-<p class="font-body-md text-body-md text-on-secondary-container dark:text-secondary-fixed-dim max-w-xs">
-                © 2026 Matharu Yashmeet Kour. Handcrafted with Dedication and love.
-            </p>
-</div>
-<div class="flex gap-8">
-<a class="font-body-md text-body-md text-on-secondary-container dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300" href="https://www.linkedin.com/in/yashmeet-kour/">LinkedIn</a>
-<a class="font-body-md text-body-md text-on-secondary-container dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300" href="https://github.com/yashmeetkour-635">GitHub</a>
-<a class="font-body-md text-body-md text-on-secondary-container dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300" href="resume.html">Resume</a>
-<a class="font-body-md text-body-md text-on-secondary-container dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300" href="contact.html">Contact</a>
-</div>
+<footer class="w-full py-16 md:py-section-gap px-5 md:px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-6 md:gap-gutter bg-surface-container-lowest/80 backdrop-blur-xl dark:bg-inverse-surface/80 border-t border-outline-variant/30 shadow-lg">
+    <div class="space-y-4 text-center md:text-left">
+        <div class="font-headline-md text-headline-md text-primary font-bold">Matharu Yashmeet Kour</div>
+        <p class="font-body-md text-body-md text-on-secondary-container dark:text-secondary-fixed-dim max-w-xs">
+            © 2026 Matharu Yashmeet Kour. Handcrafted with Dedication and love.
+        </p>
+    </div>
+    <div class="flex gap-6 md:gap-8 flex-wrap justify-center">
+        <a class="font-body-md text-body-md text-on-secondary-container dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300" href="https://www.linkedin.com/in/yashmeet-kour/">LinkedIn</a>
+        <a class="font-body-md text-body-md text-on-secondary-container dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300" href="https://github.com/yashmeetkour-635">GitHub</a>
+        <a class="font-body-md text-body-md text-on-secondary-container dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300" href="resume.html">Resume</a>
+        <a class="font-body-md text-body-md text-on-secondary-container dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300" href="contact.html">Contact</a>
+    </div>
 </footer>
+
 <script>
-        gsap.registerPlugin(ScrollTrigger);
+    gsap.registerPlugin(ScrollTrigger);
 
-        const heroTl = gsap.timeline();
+    // ── Hamburger Toggle ──
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
 
-heroTl
-.from(".heading-word", {
-    y: 120,
-    opacity: 0,
-    filter: "blur(15px)",
-    stagger: 0.12,
-    duration: 1.2,
-    ease: "power4.out"
-})
-.from(".mb-section-gap p", {
-    y: 30,
-    opacity: 0,
-    duration: 0.8,
-    ease: "power3.out"
-}, "-=0.7")
-.from(".timeline-line", {
-    scaleY: 0,
-    transformOrigin: "top center",
-    duration: 1.2,
-    ease: "power3.out"
-}, "-=0.5");
+    hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        mobileMenu.classList.toggle('open');
+    });
 
-        // Timeline reveals
-        const timelineItems = document.querySelectorAll('.timeline-item');
-        timelineItems.forEach((item, index) => {
-            gsap.to(item, {
-                opacity: 1,
-                y: 0,
-                duration: 1,
-                scrollTrigger: {
-                    trigger: item,
-                    start: "top 80%",
-                    toggleActions: "play none none none"
-                }
-            });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            hamburger.classList.remove('active');
+            mobileMenu.classList.remove('open');
         });
+    });
 
-        // Sticky Nav effect
-        window.addEventListener('scroll', () => {
-            const header = document.querySelector('header');
-            if (window.scrollY > 50) {
-                header.classList.add('py-2', 'shadow-sm');
-                header.classList.remove('py-4');
-            } else {
-                header.classList.add('py-4');
-                header.classList.remove('py-2', 'shadow-sm');
-            }
-        });
-
-        const expertiseCards = document.querySelectorAll('.expertise-card');
-
-expertiseCards.forEach((card) => {
-    gsap.fromTo(
-        card,
-        {
+    // ── Hero Animation ──
+    const heroTl = gsap.timeline();
+    heroTl
+        .from(".heading-word", {
+            y: 120,
             opacity: 0,
-            y: 40
-        },
-        {
+            filter: "blur(15px)",
+            stagger: 0.12,
+            duration: 1.2,
+            ease: "power4.out"
+        })
+        .from(".mb-section-gap p, .mb-16 p", {
+            y: 30,
+            opacity: 0,
+            duration: 0.8,
+            ease: "power3.out"
+        }, "-=0.7")
+        .from(".timeline-center-line", {
+            scaleY: 0,
+            transformOrigin: "top center",
+            duration: 1.2,
+            ease: "power3.out"
+        }, "-=0.5");
+
+    // ── Timeline Reveals ──
+    document.querySelectorAll('.timeline-item').forEach((item) => {
+        gsap.to(item, {
             opacity: 1,
             y: 0,
-            duration: 0.8,
-            ease: "power3.out",
+            duration: 1,
             scrollTrigger: {
-                trigger: card,
-                start: "top 85%",
+                trigger: item,
+                start: "top 80%",
                 toggleActions: "play none none none"
             }
+        });
+    });
+
+    // ── Sticky Nav effect ──
+    window.addEventListener('scroll', () => {
+        const nav = document.querySelector('nav');
+        const navInner = document.getElementById('nav-inner');
+        if (window.scrollY > 50) {
+            navInner.classList.add('py-2');
+            navInner.classList.remove('py-4');
+        } else {
+            navInner.classList.add('py-4');
+            navInner.classList.remove('py-2');
         }
-    );
-});
-    </script>
-</body></html>
+    });
+</script>
+</body>
+</html>
